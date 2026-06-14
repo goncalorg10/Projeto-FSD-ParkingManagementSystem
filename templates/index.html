@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Cliente Web — Parque de Estacionamento</title>
+
+    <!-- Fonte externa (Google Fonts) -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Ficheiro CSS servido pelo Flask -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- =========================================================
+         CABEÇALHO DA APLICAÇÃO
+         ========================================================= -->
+    <header id="header">
+        <h1>Cliente Web — Parque de Estacionamento</h1>
+        <p class="pill-pl">PL3-G4</p>
+        <p>Consulta em tempo real dos parques disponíveis</p>
+    </header>
+
+    <!-- =========================================================
+         ZONA PRINCIPAL (3 COLUNAS SUPERIORES)
+         ========================================================= -->
+    <div id="layout">
+
+        <!-- LISTA DE PARQUES DISPONÍVEIS -->
+        <section class="card top-card" id="listaParques">
+            <h2>Parques Disponíveis</h2>
+            <button id="btnRefreshLista">Atualizar lista</button>
+            <ul id="parques"></ul>
+        </section>
+
+        <!-- DETALHES DO PARQUE SELECIONADO -->
+        <section class="card top-card" id="detalhesParque">
+            <h2>Detalhes do Parque</h2>
+
+            <!-- Barra visual de ocupação -->
+            <div id="barraContainer" style="display:none;">
+                <div id="barraOcupacao"></div>
+            </div>
+
+            <!-- Informação textual preenchida via JavaScript -->
+            <div id="infoParque">Seleciona um parque...</div>
+        </section>
+
+        <!-- SIMULAÇÃO DE CUSTO -->
+        <section class="card top-card" id="custoSec">
+            <h2>Simular Custo</h2>
+
+            <div id="custoControls">
+                <input type="number" id="tempo" placeholder="Minutos">
+                <button id="btnCusto">Calcular Custo</button>
+            </div>
+
+            <div id="custoResultadoBox" style="display:none;">
+                <span id="custoResultadoValor"></span>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- =========================================================
+         SECÇÃO EXTRA (APENAS PARA O NOSSO PARQUE)
+         ========================================================= -->
+    <div id="extra-wrapper" style="display:none;">
+
+        <!-- ESTADO INDIVIDUAL DOS LUGARES -->
+        <section id="estadoCard" class="card">
+            <h2>Estado</h2>
+            <div id="resultadoEstado" class="estado-grid"></div>
+        </section>
+
+        <!-- OCUPAÇÃO GLOBAL DO PARQUE -->
+        <section id="ocupacaoCard" class="card">
+            <h2>Ocupação</h2>
+
+            <div id="ocupacaoVisual">
+
+                <!-- Indicador circular -->
+                <div class="circle-wrapper">
+                    <div id="ocupacaoCircle">
+                        <div class="circle-inner">
+                            <span id="ocupacaoPercentText">0%</span>
+                            <div id="ocupacaoPercentLabel">ocupação</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gráfico de barras -->
+                <div id="ocupacaoBarras">
+
+                    <div class="barra-linha">
+                        <span class="barra-legenda">Ocupados</span>
+                        <div class="barra">
+                            <div id="barraOcupados" class="barra-preenchida barra-ocupados"></div>
+                        </div>
+                        <span id="valorOcupados" class="barra-valor">0</span>
+                    </div>
+
+                    <div class="barra-linha">
+                        <span class="barra-legenda">Livres</span>
+                        <div class="barra">
+                            <div id="barraLivres" class="barra-preenchida barra-livres"></div>
+                        </div>
+                        <span id="valorLivres" class="barra-valor">0</span>
+                    </div>
+
+                    <div class="barra-linha">
+                        <span class="barra-legenda">Total</span>
+                        <div class="barra">
+                            <div id="barraTotal" class="barra-preenchida barra-total"></div>
+                        </div>
+                        <span id="valorTotal" class="barra-valor">0</span>
+                    </div>
+
+                </div>
+
+                <div id="resultadoOcupacao" class="ocupacao-texto"></div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Ficheiro JavaScript com toda a lógica da aplicação -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
